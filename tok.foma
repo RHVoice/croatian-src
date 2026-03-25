@@ -57,6 +57,9 @@ NZDigit Digit* @-> ... num  ,,
 define UntagLargeNumbers 
 num -> dig || Digit^16 _ ; 
 
+define PreCurrency 
+sym -> graph || .#. [%$|%€] _ .#. ; 
+
 define CamelCase 
 ucLetter lcLetter* @-> ...word || [.#.|word|num|dig|sym] _ ucLetter lcLetter ; 
 
@@ -83,7 +86,8 @@ DecimalNumbers  .o.
 CamelCase .o.
 TagLetterSequences .o. 
 TagLetterSequenceAbbreviations .o. 
-UntagLargeNumbers 
+UntagLargeNumbers .o. 
+PreCurrency 
 ; 
 
 define SingleLetterException Letter [eos : lseq] ; 
