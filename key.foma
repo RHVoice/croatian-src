@@ -12,22 +12,10 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-
-define NZDigit 
-1:један | 
-2:два | 
-3:три | 
-4:четири | 
-5:пет | 
-6:шест | 
-7:седам | 
-8:осам | 
-9:девет ; 
-
-define Digit [%0 : нула] | NZDigit;
+source include/formats.foma
 
 define Number 
-NZDigit | 
+Unit | 
 [[1:0] [
 %0:десет | 
 1:једанаест | 
@@ -39,7 +27,7 @@ NZDigit |
 7:седамнаест | 
 8:осамнаест | 
 9:деветнаест]] | 
-[[2:двадесет] [%0:0 | NZDigit]] ;
+[[2:двадесет] [%0:0 | Unit]] ;
 
 define Plus %+ : плус;
 define Minus %- : минус;
@@ -87,7 +75,7 @@ Enter |
 {window} : прозор ; 
 
 define KPKey 
-[{kp-} : 0] [Digit | Plus | Minus | Star | Slash | Dot | Enter];
+[{kp-} : 0] [SpellDigit | Plus | Minus | Star | Slash | Dot | Enter];
 
 define FKey 
 f:еф Number ;

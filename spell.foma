@@ -12,16 +12,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-define Digit %0: нула | 
-1:један | 
-2:два | 
-3:три | 
-4:четири | 
-5:пет | 
-6:шест | 
-7:седам | 
-8:осам | 
-9:девет ; 
+source include/formats.foma
 
 define Letter [А|а]:[а] | 
 [Б|б]:[бë] | 
@@ -361,4 +352,4 @@ define Symbol
 %⌘ : [Мак команд типка] ;
 
 
-regex Letter|Digit | Whitespace | Symbol ; 
+regex Letter|SpellDigit | Whitespace | Symbol ; 

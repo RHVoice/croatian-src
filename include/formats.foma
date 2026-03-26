@@ -1,0 +1,47 @@
+# Copyright (C) 2025-2026  Mateo Cedillo <angelitomateocedillo@gmail.com>
+
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation, either version 2.1 of the License, or
+# (at your option) any later version.
+
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Lesser General Public License for more details.
+
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+# For number:
+define SpellDigit 
+%0:нула | 
+1:један | 
+2:два | 
+3:три | 
+4:четири | 
+5:пет | 
+6:шест | 
+7:седам | 
+8:осам | 
+9:девет ; 
+
+define Unit SpellDigit - [%0:[?+]] ; 
+# Numbers and tokenization:
+define dollar %$ ; 
+define eur %€ ; 
+
+define Digit SpellDigit.u ;
+define NZDigit Digit - %0 ; 
+define 2dFormat %0 Digit ; # 2digit format. 00, 01, 02... 09.
+define DollarFormat %0|NZDigit Digit^<12 ; # Dollars must be less than 999999999999, unless you're a millionaire.
+define CentFormat 2dFormat|NZDigit Digit ; # Cents must be less than 100, 1 to 99.
+define UnformattedNumber %0 | [NZDigit Digit*] ; 
+define FormattedNumber NZDigit Digit^<3 [%. Digit^3]^{1,4} ; 
+define RegularDecimal [FormattedNumber|UnformattedNumber] %, Digit+;   #  3.000.320(,022)
+define ForeignDecimal UnformattedNumber %. [Digit^<3 | Digit^>3];   # foreign DP 1.02
+define Ordinal [FormattedNumber|UnformattedNumber]  OrdSuffix ;   #  number (has to be without commas) followed by ordinal marker
+define Currency 
+[[dollar|eur] DollarFormat %, CentFormat] ; 
+define ArabicNumber UnformattedNumber | FormattedNumber | RegularDecimal | ForeignDecimal | Ordinal | Currency ; 
