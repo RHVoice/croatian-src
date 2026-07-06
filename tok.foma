@@ -39,6 +39,7 @@ define ForeignDecimal  [[NZDigit Digit*] | %0] %. [Digit^{1,2} | Digit^>3];  # 0
 source romans.foma
 source ordinals.foma
 source abbrevs.foma 
+source SpokenSymbols.foma
 
 define BasicTokenizer 
 Abbreviation @-> ... word || _   \[Letter|num|%.] | [ %. [\num|.#.]] | .#. ,,  
@@ -50,7 +51,8 @@ NZDigit Digit* OrdSuffix @-> ... num || _ [.#. | \[Digit|Letter]]   ,,
 NZDigit Digit* @-> ... num  ,, 
 %0 Digit+ @-> ... dig ,, 
 %0 @-> ... num ,, 
-\[Letter | Digit | num] @-> ... sym  || _ [\num | .#.]   # again, protect Roman Numerals like V. with a dot 
+SpokenSymbols.u @-> ... graph ,, 
+\[Letter | Digit | num | SpokenSymbol.u] @-> ... sym  || _ [\num | \graph .#.]   # again, protect Roman Numerals like V. with a dot 
 ; 
 
 
@@ -91,10 +93,11 @@ define Exception SingleLetterException ;
 
 define Tokenizer Exception .P. GeneralTokenizer ; 
 
-define TokenTypeTag num|dig|sym|word|lseq ; 
+define TokenTypeTag num|dig|sym|word|lseq | graph ; 
 define TokenOfType(tag) [[[\[eos | TokenTypeTag]]+ (eos)] .o. Tokenizer .o. [[\TokenTypeTag]+ [tag:0]]].l ;
 define NumberToken TokenOfType(num);
 define WordToken TokenOfType(word);
 define LSeqToken TokenOfType(lseq);
+define GraphToken TokenOfType(graph);
 
 regex Tokenizer ; 
