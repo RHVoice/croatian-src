@@ -52,7 +52,7 @@ NZDigit Digit* @-> ... num  ,,
 %0 Digit+ @-> ... dig ,, 
 %0 @-> ... num ,, 
 SpokenSymbols.u @-> ... graph ,, 
-\[Letter | Digit | num | SpokenSymbol.u] @-> ... sym  || _ [\num | \graph .#.]   # again, protect Roman Numerals like V. with a dot 
+\[Letter | Digit | num | SpokenSymbols.u] @-> ... sym  || _ [\num | .#.] # again, protect Roman Numerals like V. with a dot 
 ; 
 
 
@@ -93,7 +93,7 @@ define Exception SingleLetterException ;
 
 define Tokenizer Exception .P. GeneralTokenizer ; 
 
-define TokenTypeTag num|dig|sym|word|lseq | graph ; 
+define TokenTypeTag num|dig|sym|word|lseq|graph ; 
 define TokenOfType(tag) [[[\[eos | TokenTypeTag]]+ (eos)] .o. Tokenizer .o. [[\TokenTypeTag]+ [tag:0]]].l ;
 define NumberToken TokenOfType(num);
 define WordToken TokenOfType(word);
