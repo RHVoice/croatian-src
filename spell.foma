@@ -200,4 +200,4 @@ define Symbol
 
 source SpokenSymbols.foma
 
-regex Letter|Digit | Whitespace | Symbol | SpokenSymbol ; 
+regex Letter|Digit | Whitespace | Symbol | SpokenSymbols ; 
